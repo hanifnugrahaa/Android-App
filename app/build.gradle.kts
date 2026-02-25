@@ -1,10 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.compose)  // ✅ Plugin compose
     alias(libs.plugins.hilt.android)
     id("kotlin-kapt")
-    // ❌ HAPUS: id("dagger.hilt.android.plugin") - sudah ada di atas
 }
 
 android {
@@ -49,6 +47,17 @@ android {
     }
 }
 
+configurations.all {
+    resolutionStrategy {
+        force("androidx.core:core-ktx:1.13.1")
+        force("androidx.core:core:1.13.1")
+        // Force Kotlin stdlib and coroutines to versions compatible with 1.9.22
+        force("org.jetbrains.kotlin:kotlin-stdlib:1.9.22")
+        force("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
+        force("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    }
+}
+
 dependencies {
     // Core dependencies
     implementation(libs.androidx.core.ktx)
@@ -79,9 +88,11 @@ dependencies {
 
     // Bluetooth & Coroutines
     implementation("androidx.bluetooth:bluetooth:1.0.0-alpha02")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0")
-    implementation("com.juul.kable:kable-core-android:0.40.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    
+    // Temporarily commented out to fix build errors related to Kotlin 2.0+ metadata
+    // implementation("com.juul.kable:kable-core-android:0.40.0")
 
     // Permissions
     implementation("com.google.accompanist:accompanist-permissions:0.34.0")
